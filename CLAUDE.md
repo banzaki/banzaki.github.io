@@ -11,6 +11,7 @@ Rules that matter:
 - Identity: black and red. Page text in English.
 - Facts on cards must be true and checkable in the linked repository (test counts, numbers).
 - Contact shown: e-mail and LinkedIn. No phone number on the public page.
-- No deploy, no making the repo public, without Bruno's explicit yes.
+- Live on GitHub Pages at https://banzaki.github.io; every push to main publishes. Bruno approved
+  publishing on 2026-12-03. The public CV PDF has no phone number; keep it that way.
 
 Commands: `python -m http.server 4321` and open http://localhost:4321. No build, no dependencies.

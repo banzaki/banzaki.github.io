@@ -3,7 +3,7 @@
 Bruno Queiroz's developer portfolio: one static page with a short story, a grid of projects
 (every project with equal weight), the stack, contact and a CV download.
 
-**Status:** visual preview for approval. Not deployed. Private repository.
+**Live:** https://banzaki.github.io (GitHub Pages, served from `main`).
 
 ![Desktop preview](docs/screenshots/preview-desktop-first-screen.png)
 
@@ -15,8 +15,8 @@ No build step. From this folder:
 python -m http.server 4321
 ```
 
-Then open http://localhost:4321. The CV link expects `assets/cv-bruno-queiroz.pdf`, which is
-not committed (see `.gitignore`).
+Then open http://localhost:4321. `assets/cv-bruno-queiroz.pdf` is the public CV: a copy of
+the CV with the phone number removed.
 
 ## Why plain HTML, CSS and JavaScript
 
