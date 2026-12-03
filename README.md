@@ -15,8 +15,8 @@ No build step. From this folder:
 python -m http.server 4321
 ```
 
-Then open http://localhost:4321. `assets/cv-bruno-queiroz.pdf` is the public CV: a copy of
-the CV with the phone number removed.
+Then open http://localhost:4321. `assets/cv-bruno-queiroz.pdf` (English) and `-pt.pdf` (Portuguese) are
+the public CVs: copies of the CVs in Documents/Carreira with the phone number removed.
 
 ## Why plain HTML, CSS and JavaScript
 
