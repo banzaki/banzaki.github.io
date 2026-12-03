@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruno Queiroz · Software Developer</title>
+<meta name="description" content="Bruno Queiroz, software developer in São Paulo. Web apps, tools, games and browser extensions, each with its code on GitHub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0b; --bg-2:#121214; --bg-3:#18181b;
+  --ink:#f2f0ec; --muted:#a3a19c; --faint:#6b6966; --line:#26262a;
+  --red:#e5172b; --red-ink:#ff4a5a; --red-soft:rgba(229,23,43,.12);
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --wrap:1120px; --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:16px}
+@media(min-width:720px){.wrap{padding-inline:32px}}
+.mono{font-family:var(--mono)}
+:focus-visible{outline:2px solid var(--red-ink);outline-offset:3px;border-radius:4px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(10,10,11,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font-weight:800;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;background:var(--red);display:inline-block}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px}
+.nav ul a{text-decoration:none;color:var(--muted)}
+.nav ul a:hover{color:var(--ink)}
+@media(max-width:560px){.nav ul li:not(.keep){display:none}}
+
+/* hero */
+.hero{padding:88px 0 72px;border-bottom:1px solid var(--line)}
+.eyebrow{font:500 13px/1 var(--mono);color:var(--red-ink);letter-spacing:.04em;text-transform:uppercase;margin:0 0 22px}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-.035em;margin:0;font-weight:800;max-width:14ch}
+h1 span{color:var(--red)}
+.lede{font-size:clamp(17px,2.1vw,20px);color:var(--muted);max-width:60ch;margin:26px 0 34px}
+.lede b{color:var(--ink);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);transition:.15s}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{background:#c8101f}
+.btn:not(.primary):hover{border-color:var(--muted)}
+.btn svg{width:16px;height:16px}
+
+/* sections */
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;margin:0;line-height:1.1}
+h2 small{display:block;font:500 13px/1 var(--mono);color:var(--red-ink);letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
+.sec-note{color:var(--muted);max-width:46ch;margin:0}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font:500 13px/1 var(--mono);background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:hover{border-color:var(--muted)}
+
+/* project grid: every card the same size and weight */
+/* 10 projects: two columns keep every row full, so no card ends up alone */
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:14px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:#3a3a40;transform:translateY(-2px)}
+.card[hidden]{display:none}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kind{font:500 12px/1 var(--mono);color:var(--red-ink);text-transform:uppercase;letter-spacing:.05em}
+.status{font:400 12px/1 var(--mono);color:var(--faint)}
+.card h3{margin:0;font-size:22px;letter-spacing:-.015em;line-height:1.2}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.fact{font:400 13px/1.5 var(--mono);color:var(--ink);border-left:2px solid var(--red);padding-left:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.chips li{list-style:none;font:400 12px/1 var(--mono);color:var(--muted);background:var(--bg-3);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.chips{padding-left:0;margin-bottom:0}
+.links{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;font-weight:600}
+.links a{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.links a:hover{color:var(--red-ink)}
+.links .off{color:var(--faint);font-weight:400}
+.links svg{width:15px;height:15px}
+
+/* story */
+.story{display:grid;gap:48px}
+@media(min-width:900px){.story{grid-template-columns:1fr 1.1fr}}
+.story-text p{color:var(--muted);font-size:17px;margin:0 0 18px;max-width:56ch}
+.story-text p b{color:var(--ink);font-weight:600}
+.timeline{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.timeline li{position:relative;padding:0 0 26px 24px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;background:var(--bg);border:2px solid var(--faint);border-radius:50%}
+.timeline li.now::before{background:var(--red);border-color:var(--red)}
+.timeline .when{font:400 13px/1 var(--mono);color:var(--faint)}
+.timeline .what{font-weight:600;margin:6px 0 2px}
+.timeline .how{color:var(--muted);font-size:15px;margin:0}
+
+/* stack */
+.stack{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.stack div{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.stack h3{font:500 13px/1 var(--mono);color:var(--red-ink);text-transform:uppercase;letter-spacing:.05em;margin:0 0 14px}
+.stack p{margin:0;color:var(--ink);line-height:1.8}
+
+/* contact */
+.contact{text-align:left}
+.contact h2{font-size:clamp(34px,6vw,60px);max-width:16ch}
+.contact .lede{margin-bottom:30px}
+.mail{font:500 clamp(18px,3vw,26px)/1.2 var(--mono);color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red);word-break:break-all}
+.mail:hover{color:var(--red-ink)}
+footer{padding:28px 0;color:var(--faint);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></symbol>
+</svg>
+
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="#top"><i></i>Bruno Queiroz</a>
+    <ul>
+      <li class="keep"><a href="#work">Work</a></li>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li class="keep"><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Software developer · São Paulo, Brazil</p>
+      <h1>I build software that people use<span>.</span></h1>
+      <p class="lede">I've been writing code since 2020, when I studied <b>Systems Analysis &amp; Development at IFSP</b>. Then came five years next to engineering teams, in QA, IT support and fintech operations. Now I build and ship my own work: <b>web apps, tools, games and browser extensions</b>, each with its code below.</p>
+      <div class="actions">
+        <a class="btn primary" href="#work">See the projects</a>
+        <a class="btn" href="assets/cv-bruno-queiroz.pdf" download><svg><use href="#i-dl"/></svg>Download CV</a>
+        <a class="btn" href="https://github.com/banzaki" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><small>Projects</small>Ten things I've built</h2>
+        <p class="sec-note">Different problems, different stacks. Every card links to its code, and to a live version where one exists.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="web" aria-pressed="false">Web apps</button>
+        <button type="button" data-filter="tool" aria-pressed="false">Tools</button>
+        <button type="button" data-filter="game" aria-pressed="false">Games</button>
+        <button type="button" data-filter="ext" aria-pressed="false">Extensions</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <noscript><p class="sec-note">The project list needs JavaScript. All the code is at <a href="https://github.com/banzaki">github.com/banzaki</a>.</p></noscript>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="wrap story">
+      <div class="story-text">
+        <h2><small>Story</small>From the support queue to the commit log</h2>
+        <p style="margin-top:28px">I started programming at <b>IFSP</b>, in Systems Analysis &amp; Development. Before writing software for a living, I spent five years on the other side of it: testing platforms at <b>BairesDev</b>, reading logs and reproducing failures in Tier 2 support at <b>Concentrix</b>, and investigating complex cases for product and engineering teams at <b>Revolut</b>.</p>
+        <p>That work taught me what breaks, how to find out why, and how to write it down so someone can fix it. I bring the same habits to my own code: a clear definition of done, tests, small commits and honest READMEs.</p>
+        <p>Today I build in many directions: a sales tool used every week, a history map read in two languages, an online multiplayer game, a browser extension, a local reading app. I'm looking for a <b>developer role, junior or mid</b>, remote or hybrid in São Paulo.</p>
+      </div>
+      <ol class="timeline" aria-label="Career timeline">
+        <li><div class="when">2018 – 2020</div><div class="what">IFSP · Systems Analysis &amp; Development</div><p class="how">Programming fundamentals, databases, software engineering.</p></li>
+        <li><div class="when">2021 – 2024</div><div class="what">BairesDev · QA Analyst</div><p class="how">Functional and exploratory testing, reproducible bug reports, first automations for the team.</p></li>
+        <li><div class="when">2024 – 2025</div><div class="what">Concentrix · IT Support, Tier 2</div><p class="how">Azure and AWS environments, log analysis, VPN and network issues.</p></li>
+        <li><div class="when">2025 – now</div><div class="what">Revolut · Banking Product Operations</div><p class="how">Root-causing complex cases and escalating them to product and engineering.</p></li>
+        <li class="now"><div class="when">2025 – now</div><div class="what">Building and shipping my own software</div><p class="how">Ten public projects, from Python tools to real-time multiplayer.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <div class="sec-head"><h2><small>Stack</small>What I work with</h2></div>
+      <div class="stack">
+        <div><h3>Languages</h3><p>JavaScript · TypeScript · Python · SQL · HTML · CSS</p></div>
+        <div><h3>Front-end</h3><p>React · Next.js · Vite · Leaflet · SVG · Browser extensions (MV3)</p></div>
+        <div><h3>Back-end &amp; data</h3><p>Node.js · Cloudflare Workers · Durable Objects · SQLite · Redis · REST APIs</p></div>
+        <div><h3>Quality &amp; tooling</h3><p>Automated tests · Git &amp; GitHub · CI · Vercel · GitHub Pages · Jira · Postman · AI coding assistants</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2><small>Contact</small>Let's talk about your team.</h2>
+      <p class="lede">The fastest way to reach me is e-mail. I answer in English, Portuguese or Spanish.</p>
+      <p><a class="mail" href="mailto:qbbruno@gmail.com">qbbruno@gmail.com</a></p>
+      <div class="actions" style="margin-top:30px">
+        <a class="btn" href="https://linkedin.com/in/brunoqueiroz2024" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/banzaki" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
+        <a class="btn primary" href="assets/cv-bruno-queiroz.pdf" download><svg><use href="#i-dl"/></svg>Download CV</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Bruno Queiroz</span><span class="mono">Plain HTML, CSS and JavaScript</span></div></footer>
+
+<script>
+// Project data, taken from the public repositories. Sorted by name: no project is the headline.
+const GH = "https://github.com/banzaki/";
+const projects = [
+  { name:"Caderno de Leitura", kind:"tool", label:"Desktop app",
+    desc:"A reading notebook that runs on your own computer: a daily page goal with streaks, notes per book, and a PDF/EPUB reader where every highlight becomes a note.",
+    fact:"39 tests against the real server · SQLite migrations and backups",
+    stack:["Node.js","SQLite","PDF.js","EPUB.js"], repo:"caderno-de-leitura" },
+  { name:"Great Battles", kind:"web", label:"Web app",
+    desc:"An interactive map of 358 battles, from Megiddo to Bakhmut, in English and Portuguese. 233 of them have animated diagrams of the armies moving step by step.",
+    fact:"No framework, no build step · automatic label placement",
+    stack:["JavaScript","Leaflet","SVG","GitHub Pages"], repo:"great-battles", live:"https://banzaki.github.io/great-battles/" },
+  { name:"Job Sniper", kind:"tool", label:"Automation",
+    desc:"Watches freelance platforms, filters new jobs against a profile and sends alerts to Telegram. Each platform is an adapter behind one shared contract.",
+    fact:"Staged pipeline: collect, deduplicate, enrich, filter, notify",
+    stack:["TypeScript","Node.js","SQLite","Telegram API"], repo:"job-sniper", status:"Retired" },
+  { name:"Lead Hunter", kind:"tool", label:"Tool",
+    desc:"Finds local businesses that need a website in any Brazilian city, scores them 0–100 with the reason for each point, and plans the day's first contacts.",
+    fact:"84 tests · used in real sales since Nov 2026",
+    stack:["Python","SQLite","Overture Maps","OpenStreetMap"], repo:"lead-hunter" },
+  { name:"Mapa de Lotes", kind:"web", label:"Web app",
+    desc:"A land development's site plan as a clickable map for phones: buyers tap a lot to see size, price and status, then message the broker with the lot number.",
+    fact:"Demo with fictional data · source kept private",
+    stack:["TypeScript","SVG","Mobile-first"], live:"https://banzaki.github.io/mapa-de-lotes-demo/" },
+  { name:"Mimoverso", kind:"web", label:"Website",
+    desc:"Catalog site for a small 3D-printing studio: pieces shown on soft print-bed stages and filtered by category.",
+    fact:"Static site · custom pastel visual identity",
+    stack:["HTML","CSS","JavaScript"], repo:"mimoverso", live:"https://banzaki.github.io/mimoverso/" },
+  { name:"Porteiro", kind:"ext", label:"Browser extension",
+    desc:"Blocks distracting sites and makes you write down why before it opens the door. Temporary passes, daily limits and a log of every release.",
+    fact:"257 sites in 9 categories · no account, no server",
+    stack:["JavaScript","Manifest V3","declarativeNetRequest"], repo:"porteiro" },
+  { name:"Sobrou", kind:"web", label:"Web app",
+    desc:"Shows sellers how much is really left from each Shopee sale once fees, shipping and product cost are taken out.",
+    fact:"Test version · runs fully in the browser",
+    stack:["HTML","CSS","JavaScript"], repo:"sobrou-app", live:"https://banzaki.github.io/sobrou-app/" },
+  { name:"Stoic Oracle", kind:"web", label:"Web app",
+    desc:"Talk with Marcus Aurelius, Seneca and Epictetus. Replies are built on their own writings, and every quotation is checked and traced to its source.",
+    fact:"BM25 retrieval · quote verification · spending guard",
+    stack:["Next.js","TypeScript","Redis","LLM API"], repo:"stoic-oracle", live:"https://stoic-oracle-eosin.vercel.app" },
+  { name:"WARZIL", kind:"game", label:"Game",
+    desc:"A satirical territory-strategy game on the map of Brazil. Play solo against the computer or online with 2–4 players, with a server that validates every move.",
+    fact:"Rules tested with 200 full computer-vs-computer games",
+    stack:["React","Vite","Cloudflare Workers","Durable Objects"], repo:"warzil", live:"https://warzil.com.br" },
+];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const host = u => new URL(u).hostname.replace(/^www\./,"");
+document.getElementById("grid").innerHTML = projects.map(p => `
+  <article class="card" data-kind="${p.kind}">
+    <div class="card-top"><span class="kind">${esc(p.label)}</span>${p.status ? `<span class="status">${esc(p.status)}</span>` : ""}</div>
+    <h3>${esc(p.name)}</h3>
+    <p>${esc(p.desc)}</p>
+    <div class="fact">${esc(p.fact)}</div>
+    <ul class="chips">${p.stack.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+    <div class="links">
+      ${p.repo ? `<a href="${GH + p.repo}" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Code</a>` : `<span class="off">Code private</span>`}
+      ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>${esc(host(p.live))}</a>` : ""}
+    </div>
+  </article>`).join("");
+
+const buttons = document.querySelectorAll(".filters button");
+buttons.forEach(b => b.addEventListener("click", () => {
+  buttons.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  const f = b.dataset.filter;
+  document.querySelectorAll(".card").forEach(c => { c.hidden = f !== "all" && c.dataset.kind !== f; });
+}));
+</script>
+</body>
+</html>
