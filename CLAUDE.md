@@ -9,7 +9,10 @@ Rules that matter:
   engineering teams (QA, IT support, fintech operations), now building and shipping.
 - AI appears at most as one tool in the stack, never as the headline.
 - Identity: black and red. Page text in English.
-- Facts on cards must be true and checkable in the linked repository (test counts, numbers).
+- Each card: one sentence, one proof number, stack, live link, code link, one thumbnail
+  (`assets/projects/<name>.jpg`, 800x500). Numbers must be true and checkable: test counts were
+  run on 2026-12-04 (Job Sniper 573, Sobrou 148 in its private source, Lead Hunter 84,
+  Caderno 39, Porteiro 26).
 - Contact shown: e-mail and LinkedIn. No phone number on the public page.
 - Live on GitHub Pages at https://banzaki.github.io; every push to main publishes. Bruno approved
   publishing on 2026-12-03. The public CV PDF has no phone number; keep it that way.

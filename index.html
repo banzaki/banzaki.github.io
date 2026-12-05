@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bruno Queiroz · Software Developer</title>
-<meta name="description" content="Bruno Queiroz, software developer in São Paulo. Web apps, tools, games and browser extensions, each with its code on GitHub.">
+<meta name="description" content="Bruno Queiroz, JavaScript and TypeScript developer in São Paulo. Ten shipped projects, six live to try, each with its code on GitHub.">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://banzaki.github.io/">
+<meta property="og:title" content="Bruno Queiroz · Software Developer">
+<meta property="og:description" content="JavaScript and TypeScript developer in São Paulo. Ten shipped projects, six live to try, each with its code on GitHub.">
+<meta property="og:image" content="https://banzaki.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0b'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23e5172b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -37,7 +45,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(10,10,11,.86);backdrop-f
 @media(max-width:560px){.nav ul li:not(.keep){display:none}}
 
 /* hero */
-.hero{padding:88px 0 72px;border-bottom:1px solid var(--line)}
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
 .eyebrow{font:500 13px/1 var(--mono);color:var(--red-ink);letter-spacing:.04em;text-transform:uppercase;margin:0 0 22px}
 h1{font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-.035em;margin:0;font-weight:800;max-width:14ch}
 h1 span{color:var(--red)}
@@ -50,8 +58,13 @@ h1 span{color:var(--red)}
 .btn:not(.primary):hover{border-color:var(--muted)}
 .btn svg{width:16px;height:16px}
 
+.proofs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 24px;margin:44px 0 0;padding-top:28px;border-top:1px solid var(--line);max-width:860px}
+@media(min-width:720px){.proofs{grid-template-columns:repeat(4,1fr)}}
+.proofs dt{font:800 30px/1 var(--sans);letter-spacing:-.02em}
+.proofs dd{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.35}
+
 /* sections */
-section{padding:80px 0;border-bottom:1px solid var(--line)}
+section{padding:80px 0;border-bottom:1px solid var(--line);scroll-margin-top:60px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:32px}
 h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;margin:0;line-height:1.1}
 h2 small{display:block;font:500 13px/1 var(--mono);color:var(--red-ink);letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
@@ -67,22 +80,27 @@ h2 small{display:block;font:500 13px/1 var(--mono);color:var(--red-ink);letter-s
 /* 10 projects: two columns keep every row full, so no card ends up alone */
 .grid{display:grid;grid-template-columns:1fr;gap:16px}
 @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:14px;transition:border-color .15s,transform .15s}
+.card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden;transition:border-color .15s,transform .15s}
 .card:hover{border-color:#3a3a40;transform:translateY(-2px)}
 .card[hidden]{display:none}
+.thumb{display:block;aspect-ratio:16/10;background:var(--bg-3);border-bottom:1px solid var(--line);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
 .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .kind{font:500 12px/1 var(--mono);color:var(--red-ink);text-transform:uppercase;letter-spacing:.05em}
 .status{font:400 12px/1 var(--mono);color:var(--faint)}
 .card h3{margin:0;font-size:22px;letter-spacing:-.015em;line-height:1.2}
-.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
-.fact{font:400 13px/1.5 var(--mono);color:var(--ink);border-left:2px solid var(--red);padding-left:10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.proof{display:flex;align-items:baseline;gap:10px;border-left:2px solid var(--red);padding-left:12px}
+.proof b{font:800 26px/1 var(--sans);letter-spacing:-.02em;white-space:nowrap}
+.proof span{font:400 13px/1.35 var(--mono);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:4px 0 0}
 .chips li{list-style:none;font:400 12px/1 var(--mono);color:var(--muted);background:var(--bg-3);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
-.chips{padding-left:0;margin-bottom:0}
-.links{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;font-weight:600}
-.links a{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.links a:hover{color:var(--red-ink)}
-.links .off{color:var(--faint);font-weight:400}
+.links{display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;font-weight:600}
+.links a{text-decoration:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line)}
+.links a.live{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.links a:hover{border-color:var(--red-ink);color:var(--red-ink)}
+.links a.live:hover{background:#fff;color:var(--bg);border-color:#fff}
 .links svg{width:15px;height:15px}
 
 /* story */
@@ -142,14 +160,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <p class="eyebrow">Software developer · São Paulo, Brazil</p>
+      <p class="eyebrow">JavaScript &amp; TypeScript developer · São Paulo, Brazil</p>
       <h1>I build software that people use<span>.</span></h1>
-      <p class="lede">I've been writing code since 2020, when I started <b>Systems Analysis &amp; Development at IFSP</b>. Then came five years next to engineering teams, in QA, IT support and fintech operations. Now I build and ship my own work: <b>web apps, tools, games and browser extensions</b>, each with its code below.</p>
+      <p class="lede">Coding since 2020, when I started <b>Systems Analysis &amp; Development at IFSP</b>. Five years next to engineering teams in QA, IT support and fintech operations. Now I build and ship my own <b>web apps, tools, games and browser extensions</b>.</p>
       <div class="actions">
         <a class="btn primary" href="#work">See the projects</a>
         <a class="btn" href="assets/cv-bruno-queiroz.pdf" download><svg><use href="#i-dl"/></svg>Download CV</a>
         <a class="btn" href="https://github.com/banzaki" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
       </div>
+      <dl class="proofs">
+        <div><dt>10</dt><dd>projects shipped</dd></div>
+        <div><dt>6</dt><dd>live to try now</dd></div>
+        <div><dt>6</dt><dd>with automated test suites</dd></div>
+        <div><dt>5 yrs</dt><dd>next to engineering teams</dd></div>
+      </dl>
     </div>
   </div>
 
@@ -157,7 +181,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="wrap">
       <div class="sec-head">
         <h2><small>Projects</small>Ten things I've built</h2>
-        <p class="sec-note">Different problems, different stacks. Every card links to its code, and to a live version where one exists.</p>
+        <p class="sec-note">Different problems, different stacks. Each card: what it is, one number you can check, the stack, and links to the live version and the code.</p>
       </div>
 
       <div class="filters" role="group" aria-label="Filter projects">
@@ -221,63 +245,66 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <footer><div class="wrap"><span>© 2026 Bruno Queiroz</span><span class="mono">Plain HTML, CSS and JavaScript</span></div></footer>
 
 <script>
-// Project data, taken from the public repositories. Sorted by name: no project is the headline.
+// Project data, checked against the repositories. Sorted by name: no project is the headline.
+// Each card: what it is (one sentence), one proof number, the stack, live link, code link.
 const GH = "https://github.com/banzaki/";
 const projects = [
-  { name:"Caderno de Leitura", kind:"tool", label:"Desktop app",
-    desc:"A reading notebook that runs on your own computer: a daily page goal with streaks, notes per book, and a PDF/EPUB reader where every highlight becomes a note.",
-    fact:"39 tests against the real server · SQLite migrations and backups",
+  { name:"Caderno de Leitura", kind:"tool", label:"Desktop app", img:"caderno-de-leitura",
+    desc:"Local reading notebook with a PDF/EPUB reader: every highlight becomes a note, with a daily page goal and streaks.",
+    num:"39", proof:"tests, run against the real server",
     stack:["Node.js","SQLite","PDF.js","EPUB.js"], repo:"caderno-de-leitura" },
-  { name:"Great Battles", kind:"web", label:"Web app",
-    desc:"An interactive map of 358 battles, from Megiddo to Bakhmut, in English and Portuguese. 233 of them have animated diagrams of the armies moving step by step.",
-    fact:"No framework, no build step · automatic label placement",
-    stack:["JavaScript","Leaflet","SVG","GitHub Pages"], repo:"great-battles", live:"https://banzaki.github.io/great-battles/" },
-  { name:"Job Sniper", kind:"tool", label:"Automation",
-    desc:"Watches freelance platforms, filters new jobs against a profile and sends alerts to Telegram. Each platform is an adapter behind one shared contract.",
-    fact:"Staged pipeline: collect, deduplicate, enrich, filter, notify",
+  { name:"Great Battles", kind:"web", label:"Web app", img:"great-battles",
+    desc:"Interactive world map of battles from Megiddo to Bakhmut, with animated diagrams of the armies, in English and Portuguese.",
+    num:"358", proof:"battles, 233 with animated diagrams",
+    stack:["JavaScript","Leaflet","SVG","No framework"], repo:"great-battles", live:"https://banzaki.github.io/great-battles/" },
+  { name:"Job Sniper", kind:"tool", label:"Automation", img:"job-sniper",
+    desc:"Watches freelance platforms, filters new jobs against a profile and sends alerts to Telegram.",
+    num:"573", proof:"automated tests, all passing",
     stack:["TypeScript","Node.js","SQLite","Telegram API"], repo:"job-sniper", status:"Retired" },
-  { name:"Lead Hunter", kind:"tool", label:"Tool",
-    desc:"Finds local businesses that need a website in any Brazilian city, scores them 0–100 with the reason for each point, and plans the day's first contacts.",
-    fact:"84 tests · used in real sales since Nov 2026",
-    stack:["Python","SQLite","Overture Maps","OpenStreetMap"], repo:"lead-hunter" },
-  { name:"Mapa de Lotes", kind:"web", label:"Web app",
-    desc:"A land development's site plan as a clickable map for phones: buyers tap a lot to see size, price and status, then message the broker with the lot number.",
-    fact:"Demo with fictional data · source kept private",
-    stack:["TypeScript","SVG","Mobile-first"], live:"https://banzaki.github.io/mapa-de-lotes-demo/" },
-  { name:"Mimoverso", kind:"web", label:"Website",
-    desc:"Catalog site for a small 3D-printing studio: pieces shown on soft print-bed stages and filtered by category.",
-    fact:"Static site · custom pastel visual identity",
+  { name:"Lead Hunter", kind:"tool", label:"Tool", img:"lead-hunter",
+    desc:"Finds local businesses that need a website, scores them 0–100 and plans the day's first contacts. Used in real sales.",
+    num:"84", proof:"tests, Python standard library only",
+    stack:["Python","SQLite","JavaScript","Open map data"], repo:"lead-hunter" },
+  { name:"Mapa de Lotes", kind:"web", label:"Web app", img:"mapa-de-lotes",
+    desc:"A land development's site plan as a clickable map for phones: tap a lot to see its size, price and status.",
+    num:"80", proof:"lots on one clickable plan, plus an admin panel",
+    stack:["TypeScript","SVG","Mobile-first"], repo:"mapa-de-lotes-demo", repoLabel:"Repo", live:"https://banzaki.github.io/mapa-de-lotes-demo/" },
+  { name:"Mimoverso", kind:"web", label:"Website", img:"mimoverso",
+    desc:"Catalog site for a small 3D-printing studio, with category filters and orders sent by WhatsApp.",
+    num:"23", proof:"pieces in the catalog, no framework",
     stack:["HTML","CSS","JavaScript"], repo:"mimoverso", live:"https://banzaki.github.io/mimoverso/" },
-  { name:"Porteiro", kind:"ext", label:"Browser extension",
-    desc:"Blocks distracting sites and makes you write down why before it opens the door. Temporary passes, daily limits and a log of every release.",
-    fact:"257 sites in 9 categories · no account, no server",
+  { name:"Porteiro", kind:"ext", label:"Browser extension", img:"porteiro",
+    desc:"Blocks distracting sites and makes you write down why before it opens the door. No account, no server.",
+    num:"257", proof:"sites in 9 categories, 26 tests",
     stack:["JavaScript","Manifest V3","declarativeNetRequest"], repo:"porteiro" },
-  { name:"Sobrou", kind:"web", label:"Web app",
-    desc:"Shows sellers how much is really left from each Shopee sale once fees, shipping and product cost are taken out.",
-    fact:"Test version · runs fully in the browser",
-    stack:["HTML","CSS","JavaScript"], repo:"sobrou-app", live:"https://banzaki.github.io/sobrou-app/" },
-  { name:"Stoic Oracle", kind:"web", label:"Web app",
-    desc:"Talk with Marcus Aurelius, Seneca and Epictetus. Replies are built on their own writings, and every quotation is checked and traced to its source.",
-    fact:"BM25 retrieval · quote verification · spending guard",
+  { name:"Sobrou", kind:"web", label:"Web app", img:"sobrou",
+    desc:"Shows Shopee sellers what is really left from each sale after fees, reading their own spreadsheet in the browser.",
+    num:"148", proof:"tests in the app source (kept private)",
+    stack:["TypeScript","Vite","Vitest"], repo:"sobrou-app", repoLabel:"Repo", live:"https://banzaki.github.io/sobrou-app/" },
+  { name:"Stoic Oracle", kind:"web", label:"Web app", img:"stoic-oracle",
+    desc:"Talk with Marcus Aurelius, Seneca and Epictetus: replies are built on their own writings and every quotation is checked.",
+    num:"3,714", proof:"source passages indexed for retrieval",
     stack:["Next.js","TypeScript","Redis","LLM API"], repo:"stoic-oracle", live:"https://stoic-oracle-eosin.vercel.app" },
-  { name:"WARZIL", kind:"game", label:"Game",
-    desc:"A satirical territory-strategy game on the map of Brazil. Play solo against the computer or online with 2–4 players, with a server that validates every move.",
-    fact:"Rules tested with 200 full computer-vs-computer games",
+  { name:"WARZIL", kind:"game", label:"Game", img:"warzil",
+    desc:"Satirical strategy game on the map of Brazil: solo or online with 2–4 players, on a server that validates every move.",
+    num:"200", proof:"full simulated games in the test suite",
     stack:["React","Vite","Cloudflare Workers","Durable Objects"], repo:"warzil", live:"https://warzil.com.br" },
 ];
 
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const host = u => new URL(u).hostname.replace(/^www\./,"");
 document.getElementById("grid").innerHTML = projects.map(p => `
   <article class="card" data-kind="${p.kind}">
-    <div class="card-top"><span class="kind">${esc(p.label)}</span>${p.status ? `<span class="status">${esc(p.status)}</span>` : ""}</div>
-    <h3>${esc(p.name)}</h3>
-    <p>${esc(p.desc)}</p>
-    <div class="fact">${esc(p.fact)}</div>
-    <ul class="chips">${p.stack.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
-    <div class="links">
-      ${p.repo ? `<a href="${GH + p.repo}" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Code</a>` : `<span class="off">Code private</span>`}
-      ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>${esc(host(p.live))}</a>` : ""}
+    <a class="thumb" href="${p.live || GH + p.repo}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/${p.img}.jpg" alt="" width="800" height="500" loading="lazy"></a>
+    <div class="card-body">
+      <div class="card-top"><span class="kind">${esc(p.label)}</span>${p.status ? `<span class="status">${esc(p.status)}</span>` : ""}</div>
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.desc)}</p>
+      <div class="proof"><b>${esc(p.num)}</b><span>${esc(p.proof)}</span></div>
+      <ul class="chips">${p.stack.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+      <div class="links">
+        ${p.live ? `<a class="live" href="${p.live}" target="_blank" rel="noopener" aria-label="${esc(p.name)}: live demo"><svg><use href="#i-ext"/></svg>Live demo</a>` : ""}
+        <a href="${GH + p.repo}" target="_blank" rel="noopener" aria-label="${esc(p.name)}: ${p.repoLabel || "code"} on GitHub"><svg><use href="#i-gh"/></svg>${p.repoLabel || "Code"}</a>
+      </div>
     </div>
   </article>`).join("");
 
